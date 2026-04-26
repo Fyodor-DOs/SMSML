@@ -1,0 +1,49 @@
+=== BUKTI SERVING MODEL ===
+Server: http://localhost:8000
+Status: RUNNING
+
+--- API Root Response ---
+{
+  "endpoints": {
+    "/health": "GET - Health check",
+    "/metrics": "GET - Prometheus metrics",
+    "/predict": "POST - Make predictions (body: {\"features\": [5.1, 3.5, 1.4, 0.2]})"
+  },
+  "service": "Iris Prediction API"
+}
+
+--- Health Check ---
+{
+  "model_loaded": true,
+  "status": "healthy"
+}
+
+--- Prediction Test ---
+Input: [5.1, 3.5, 1.4, 0.2]
+Response: {
+  "latency_seconds": 0.0046,
+  "prediction": 2,
+  "species": "virginica"
+}
+
+--- Prometheus Metrics ---
+prediction_request_count_total{endpoint="/predict",method="POST",status="200"} 11.0
+prediction_request_count_created{endpoint="/predict",method="POST",status="200"} 1.777047194129836e+09
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="0.01"} 11.0
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="0.025"} 11.0
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="0.05"} 11.0
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="0.1"} 11.0
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="0.25"} 11.0
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="0.5"} 11.0
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="1.0"} 11.0
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="2.5"} 11.0
+prediction_request_latency_seconds_bucket{endpoint="/predict",le="+Inf"} 11.0
+prediction_request_latency_seconds_count{endpoint="/predict"} 11.0
+prediction_request_latency_seconds_sum{endpoint="/predict"} 0.055065155029296875
+prediction_request_latency_seconds_created{endpoint="/predict"} 1.777047194129836e+09
+prediction_class_count_total{predicted_class="setosa"} 4.0
+prediction_class_count_total{predicted_class="versicolor"} 3.0
+prediction_class_count_total{predicted_class="virginica"} 4.0
+prediction_class_count_created{predicted_class="setosa"} 1.777047194129836e+09
+prediction_class_count_created{predicted_class="versicolor"} 1.7770471966665184e+09
+prediction_class_count_created{predicted_class="virginica"} 1.7770471992101655e+09
